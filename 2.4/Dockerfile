@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 MAINTAINER Jérémy "Jejem" Desvages <jejem@phyrexia.org>
 
 ENV APACHE_CONFDIR /etc/apache2
@@ -84,12 +84,12 @@ RUN set -eux; \
 
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
 
-COPY --from=php:apache-bookworm /usr/local/bin/docker-php-entrypoint /usr/local/bin/docker-apache-entrypoint
+COPY --from=php:apache-trixie /usr/local/bin/docker-php-entrypoint /usr/local/bin/docker-apache-entrypoint
 
 ENTRYPOINT ["docker-apache-entrypoint"]
 STOPSIGNAL SIGWINCH
 
-COPY --from=php:apache-bookworm /usr/local/bin/apache2-foreground /usr/local/bin/
+COPY --from=php:apache-trixie /usr/local/bin/apache2-foreground /usr/local/bin/
 WORKDIR /var/www/html
 
 EXPOSE 80
