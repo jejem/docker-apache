@@ -47,4 +47,3 @@ deploy-apache-2.4-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:2.4-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:2.4-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:2.4
     - docker push $DOCKER_HUB_REPOSITORY:2.4
-    - docker rmi $DOCKER_HUB_REPOSITORY:2.4
