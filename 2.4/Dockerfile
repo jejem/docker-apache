@@ -76,6 +76,8 @@ RUN set -eux; \
         remoteip \
     ; \
     a2enmod \
+        expires \
+        headers \
         http2 \
         proxy_fcgi \
         remoteip \
