@@ -82,6 +82,9 @@ RUN set -eux; \
         proxy_fcgi \
         remoteip \
         rewrite \
+    ; \
+    a2dismod -f \
+        deflate \
     ;
 
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
